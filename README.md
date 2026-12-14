@@ -5,7 +5,7 @@ This is the first production-application scaffold following the approved WAREFLO
 ## Included
 - Next.js App Router + TypeScript application shell.
 - Shared responsive navigation and initial visual tokens.
-- Module route placeholders for overview, inbound, inventory, outbound, warehouses, clients/3PL, billing, integrations and administration.
+- Responsive operational demo screens for overview, inbound, inventory, outbound, warehouses, clients/3PL, billing, integrations and administration. Registers include sample data, search and status filters.
 - Versioned API liveness endpoint: `GET /api/v1/health`.
 - PostgreSQL foundation migration for tenancy, company, identity references, RBAC, clients, warehouses, locations, product catalogue, inventory balance/ledger, reservations, audit and idempotency.
 - Local PostgreSQL/Redis Docker Compose (foundation only; not required by the current UI demo).
@@ -29,7 +29,7 @@ This is the first production-application scaffold following the approved WAREFLO
 The sample database password is for local development only. Never deploy it.
 
 ## Demo hosting (no authentication)
-The current target is a publicly reachable, read-only UI demo. Authentication is intentionally omitted. Do not enter real customer, employee, supplier, inventory or commercial data. The current screens use illustrative sample figures and do not persist operational transactions.
+The current target is a publicly reachable UI demo. Authentication is intentionally omitted. Screens use illustrative sample figures and registers; search and status filters work locally in the browser, but operational changes are not persisted. Do not enter real customer, employee, supplier, inventory or commercial data.
 
 ### Deploy to your own Linux hosting server
 1. Provision a Linux VPS/server with Docker Engine and the Docker Compose plugin. Allow inbound TCP ports 80 and 443 in the server firewall.
@@ -46,4 +46,4 @@ Caddy obtains and renews the HTTPS certificate automatically after DNS and firew
 Authentication is intentionally out of scope for this demo. Since the demo is public, treat it as a showcase only: no private data, no live stock, no real orders and no production warehouse use. The database migration is a design foundation only and has not been applied or validated against PostgreSQL. Real WMS transactions, persistence, tenant enforcement, audit and operational integrations remain future implementation work.
 
 ## Next implementation milestone
-After the demo is hosted and reviewed, connect the first end-to-end demo workflow with seeded sample data (for example inbound receipt → putaway → inventory view), then outbound picking and dispatch. Add authentication and production security only when the demo is approved to become a real operational product.
+Phase 2 begins with the inventory foundation: product catalogue, warehouse layout, stock ledger and traceability. See `docs/PHASE_2_INVENTORY_FOUNDATION.md`. Keep the demo unauthenticated and sample-data-only. Real persistence, tenant enforcement, audit, authorization and operational integrations remain outside this demo until separately approved.
