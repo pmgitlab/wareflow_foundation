@@ -1,89 +1,50 @@
 # WAREFLOW Phase 6 — Inbound Purchasing & Receiving
 
 ## Goal
-Add the first database-backed inbound workflow on top of the Phase 5 product/warehouse/supplier master data and Phase 4 stock ledger.
+Provide the first database-backed inbound workflow on top of Phase 5 master data and the Phase 4 stock ledger.
 
-## Included
-- Purchase order creation with one or more product lines.
-- Purchase order listing with supplier, warehouse, ordered units and received units.
-- Partial and complete receiving against a purchase order.
-- Destination location validation within the purchase order warehouse.
-- Optional lot creation/reuse with expiry date capture.
-- Receipt, receipt-line and stock-movement records created in one PostgreSQL transaction.
-- Stock balance increment and PO received-quantity update in that same transaction.
-- Idempotency-key replay protection and request-hash conflict detection.
-- Audit event for posted receipt.
-- Tenant-composite foreign keys for inbound records.
+## Included in this package
+- Purchase order creation and list view connected to the existing API.
+- Purchase order detail endpoint with line-level ordered, received and outstanding quantities.
+- Supplier lookup endpoint for active tenant suppliers.
+- Receiving form connected to the receipt API, including destination location and optional lot/expiry capture.
+- Receipt, movement, stock balance, PO quantity and audit changes remain within the service transaction.
+- Idempotency key generated per browser submission; server replay/hash-conflict protection remains authoritative.
 
-## Migration
+## Migrations
 Apply in order on a disposable PostgreSQL database:
 1. `db/migrations/0001_foundation/migration.sql`
 2. `db/migrations/0002_inventory_engine/migration.sql`
 3. `db/migrations/0003_inbound/migration.sql`
 
-Phase 6 does not change the existing Phase 1/2 schema migrations. Back up and review before applying to any shared database.
-
 ## API
-All routes use the existing `masterDataContext()` demo tenant bootstrap and are disabled unless `WAREFLOW_MASTER_DATA_API_ENABLED=true`, `DATABASE_URL` and `WAREFLOW_DEMO_TENANT_ID` are configured.
+- `GET /api/v1/inbound/purchase-orders`
+- `POST /api/v1/inbound/purchase-orders`
+- `GET /api/v1/inbound/purchase-orders/:id`
+- `POST /api/v1/inbound/purchase-orders/:id/receive`
+- `GET /api/v1/suppliers`
 
-### `GET /api/v1/inbound/purchase-orders`
-Lists the latest 200 purchase orders with aggregate ordered/received quantities.
+Master data and inbound routes require `WAREFLOW_MASTER_DATA_API_ENABLED=true`, `DATABASE_URL`, and `WAREFLOW_DEMO_TENANT_ID`.
 
-### `POST /api/v1/inbound/purchase-orders`
-```json
-{
-  "warehouseId": "00000000-0000-4000-8000-000000000001",
-  "supplierId": "00000000-0000-4000-8000-000000000020",
-  "poNumber": "PO-DEMO-1002",
-  "expectedAt": "2026-12-20",
-  "lines": [
-    { "productId": "00000000-0000-4000-8000-000000000002", "quantity": 24, "unitCost": 4.5 }
-  ]
-}
-```
+## UI behaviour
+The inbound screen now calls the APIs instead of rendering fixed sample rows. It supports a quick-create PO with one product line, live PO listing, detail view and receiving the first outstanding line. Multi-line PO creation, selecting among multiple receipt lines in one receipt, ASN, barcode/mobile receiving, quality inspection and putaway task execution are not included in this iteration.
 
-### `POST /api/v1/inbound/purchase-orders/:id/receive`
-```json
-{
-  "idempotencyKey": "receive-po-1002-001",
-  "reference": "DELIVERY-445",
-  "lines": [
-    {
-      "purchaseOrderLineId": "00000000-0000-4000-8000-000000000030",
-      "quantity": 12,
-      "locationId": "00000000-0000-4000-8000-000000000003",
-      "lotCode": "LOT-2026-12-A",
-      "expiryDate": "2027-12-31"
-    }
-  ]
-}
-```
+## Safety boundary
+The API is disabled by default. Keep writes disabled on the public Vercel preview. Enable only against a dedicated disposable/demo database after applying migrations and verifying the tenant seed data. This is not production authentication or authorization. Before real warehouse use, implement identity, membership/role authorization, warehouse scope checks, rate limiting, RLS and CSRF protections.
 
-Use real UUIDs from the same demo tenant. Receiving rejects closed orders, unknown lines, invalid locations, and over-receipt. A successful receipt writes an inbound receipt, movement ledger row, stock balance increment, received quantity update, and audit event atomically. A repeated idempotency key with a different request returns HTTP 409.
-
-## Security boundary
-This continues the demo-only configured tenant bootstrap. It is not production authentication or authorization. Do not enable public write APIs on a shared production deployment. Authentication, membership/role authorization, warehouse-level permission enforcement, rate limiting, RLS and CSRF protections must be completed and reviewed before production use.
-
-## Not included
-- ASN/advanced shipment notice import.
-- Barcode/mobile receiving UI.
-- Blind receiving, quality inspection, quarantine and disposition.
-- Putaway task generation/confirmation and directed putaway rules.
-- Supplier portal, EDI, carrier appointment scheduling or invoice matching.
-- Over-receipt tolerances, substitutions, backorders, returns to supplier or reversal UI.
-- UI integration; current inbound screen remains a design/sample view.
+## Validation status
+Source integration is included. PostgreSQL integration, migration execution, browser tests and live Vercel deployment are not claimed as passed by this package. Run the checks in `docs/PHASE_4_TEST_PLAN.md` and complete the checklist below in a configured test environment.
 
 ## Acceptance checklist
-- [ ] Apply migration 0003 after 0001 and 0002.
-- [ ] API disabled by default and when DB config is absent.
-- [ ] Create PO with valid supplier, warehouse and active products.
+- [ ] Apply migrations 0001, 0002 and 0003 to a disposable PostgreSQL database.
+- [ ] Confirm APIs return 503 when disabled or missing database configuration.
+- [ ] Create a PO using active warehouse, supplier and product records.
 - [ ] Reject duplicate PO number and cross-tenant references.
-- [ ] Receive a partial quantity; verify PO status is `PARTIALLY_RECEIVED`.
-- [ ] Receive the remainder; verify PO status is `RECEIVED`.
-- [ ] Verify stock balance and exactly one movement per receipt line.
+- [ ] Receive partial quantity and verify PO status and stock balance.
+- [ ] Receive remaining quantity and verify PO status is `RECEIVED`.
+- [ ] Verify exactly one movement per receipt line and persisted lot/expiry.
 - [ ] Reject over-receipt and wrong-warehouse location.
-- [ ] Verify lot and expiry are persisted when provided.
 - [ ] Replay identical idempotency request without duplicate receipt.
-- [ ] Reuse key with changed payload and verify conflict.
-- [ ] Force a failure midway and verify all receipt, movement, balance and PO changes roll back.
-- [ ] Add PostgreSQL integration tests and Playwright UI tests before enabling demo writes.
+- [ ] Reuse key with changed payload and verify HTTP 409.
+- [ ] Force mid-transaction failure and verify complete rollback.
+- [ ] Add and pass PostgreSQL integration tests and Playwright UI tests.

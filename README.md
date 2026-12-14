@@ -61,3 +61,14 @@ This package adds tenant-scoped API foundations for product catalogue, warehouse
 ## Phase 6 — Inbound purchasing & receiving
 
 Phase 6 adds a tenant-scoped purchase-order API and an atomic receiving endpoint. See `docs/PHASE_6_INBOUND_RECEIVING.md` for migration order, request examples, security boundaries and acceptance checklist. The inbound UI remains a sample view; these endpoints are not production-enabled by default.
+
+## Phase 6 and Phase 7 database migrations
+
+For a fresh disposable PostgreSQL database, apply migrations in numeric order:
+
+1. `db/migrations/0001_foundation/migration.sql`
+2. `db/migrations/0002_inventory_engine/migration.sql`
+3. `db/migrations/0003_inbound/migration.sql`
+4. `db/migrations/0004_outbound_orders/migration.sql`
+
+Phase 6 inbound UI and Phase 7 outbound order APIs use the demo tenant context. APIs remain disabled unless `WAREFLOW_MASTER_DATA_API_ENABLED=true`, `DATABASE_URL`, and `WAREFLOW_DEMO_TENANT_ID` are configured. Do not enable public write APIs on the shared public demo deployment.
