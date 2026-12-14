@@ -57,3 +57,7 @@ Added `/stock-operations` for session-only receipt, transfer, adjustment and cyc
 ## Phase 5 — Product & Warehouse Master Data
 
 This package adds tenant-scoped API foundations for product catalogue, warehouse sites, zones, and storage locations. See `docs/PHASE_5_MASTER_DATA.md` for endpoints, enablement, limitations, and acceptance checks. The new routes are disabled by default (`WAREFLOW_MASTER_DATA_API_ENABLED=false`). Existing product and warehouse pages remain sample-data views in this phase; UI wiring and authenticated production tenant authorization are still pending.
+
+## Phase 6 — Inbound purchasing & receiving
+
+Phase 6 adds a tenant-scoped purchase-order API and an atomic receiving endpoint. See `docs/PHASE_6_INBOUND_RECEIVING.md` for migration order, request examples, security boundaries and acceptance checklist. The inbound UI remains a sample view; these endpoints are not production-enabled by default.
