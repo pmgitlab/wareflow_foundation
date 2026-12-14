@@ -47,3 +47,8 @@ Authentication is intentionally out of scope for this demo. Since the demo is pu
 
 ## Next implementation milestone
 Phase 2 begins with the inventory foundation: product catalogue, warehouse layout, stock ledger and traceability. See `docs/PHASE_2_INVENTORY_FOUNDATION.md`. Keep the demo unauthenticated and sample-data-only. Real persistence, tenant enforcement, audit, authorization and operational integrations remain outside this demo until separately approved.
+
+
+## Phase 3 inventory control preview
+
+Added `/stock-operations` for session-only receipt, transfer, adjustment and cycle-count previews, plus `/movements` for a read-only movement register. These screens are demo-only and do not persist or change stock. See `docs/PHASE_3_INVENTORY_CONTROL.md`.

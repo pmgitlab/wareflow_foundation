@@ -1,6 +1,6 @@
 import Link from 'next/link';
 const groups = [
-  { label: 'Workspace', links: [['Overview','/'],['Inbound','/inbound'],['Inventory','/inventory'],['Outbound','/outbound']] },
+  { label: 'Workspace', links: [['Overview','/'],['Inbound','/inbound'],['Inventory','/inventory'],['Stock operations','/stock-operations'],['Movement ledger','/movements'],['Outbound','/outbound']] },
   { label: 'Warehouse', links: [['Warehouses','/warehouses'],['Locations','/locations'],['Products','/products'],['Clients & 3PL','/clients'],['Billing','/billing']] },
   { label: 'Platform', links: [['Integrations','/integrations'],['Administration','/administration']] },
 ];
