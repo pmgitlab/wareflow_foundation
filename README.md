@@ -72,3 +72,7 @@ For a fresh disposable PostgreSQL database, apply migrations in numeric order:
 4. `db/migrations/0004_outbound_orders/migration.sql`
 
 Phase 6 inbound UI and Phase 7 outbound order APIs use the demo tenant context. APIs remain disabled unless `WAREFLOW_MASTER_DATA_API_ENABLED=true`, `DATABASE_URL`, and `WAREFLOW_DEMO_TENANT_ID` are configured. Do not enable public write APIs on the shared public demo deployment.
+
+
+## Friend-facing operational demo kit
+See [DEMO_WALKTHROUGH.md](./DEMO_WALKTHROUGH.md) for a complete walkthrough. The new workflow screens save demo records in browser local storage and do not require authentication or a database. See [docs/NEXT_PHASES_BUNDLE_README.md](./docs/NEXT_PHASES_BUNDLE_README.md) for implementation boundaries and deployment instructions.
