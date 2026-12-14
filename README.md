@@ -52,3 +52,8 @@ Phase 2 begins with the inventory foundation: product catalogue, warehouse layou
 ## Phase 3 inventory control preview
 
 Added `/stock-operations` for session-only receipt, transfer, adjustment and cycle-count previews, plus `/movements` for a read-only movement register. These screens are demo-only and do not persist or change stock. See `docs/PHASE_3_INVENTORY_CONTROL.md`.
+
+
+## Phase 5 — Product & Warehouse Master Data
+
+This package adds tenant-scoped API foundations for product catalogue, warehouse sites, zones, and storage locations. See `docs/PHASE_5_MASTER_DATA.md` for endpoints, enablement, limitations, and acceptance checks. The new routes are disabled by default (`WAREFLOW_MASTER_DATA_API_ENABLED=false`). Existing product and warehouse pages remain sample-data views in this phase; UI wiring and authenticated production tenant authorization are still pending.
