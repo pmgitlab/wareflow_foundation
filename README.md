@@ -1,0 +1,49 @@
+# WAREFLOW – Phase 1 Foundation
+
+This is the first production-application scaffold following the approved WAREFLOW product definition. It is deliberately a foundation, not a functioning WMS.
+
+## Included
+- Next.js App Router + TypeScript application shell.
+- Shared responsive navigation and initial visual tokens.
+- Module route placeholders for overview, inbound, inventory, outbound, warehouses, clients/3PL, billing, integrations and administration.
+- Versioned API liveness endpoint: `GET /api/v1/health`.
+- PostgreSQL foundation migration for tenancy, company, identity references, RBAC, clients, warehouses, locations, product catalogue, inventory balance/ledger, reservations, audit and idempotency.
+- Local PostgreSQL/Redis Docker Compose (foundation only; not required by the current UI demo).
+- Production Docker image and self-hosted deployment bundle using Caddy for HTTPS.
+- Environment template and CI workflow.
+- Architecture, security/tenant-isolation and discovery documents.
+
+## Requirements
+- Node.js 22+
+- Docker Desktop or Docker Engine
+- npm
+
+## Run locally
+1. Copy `.env.example` to `.env`.
+2. Start dependencies: `docker compose up -d`.
+3. Install packages: `npm install` (commit the generated `package-lock.json`).
+4. Apply the reviewed SQL migration to the local database: `psql "$DATABASE_URL" -f db/migrations/0001_foundation/migration.sql`.
+5. Start the app: `npm run dev`.
+6. Open `http://localhost:3000` and check `http://localhost:3000/api/v1/health`.
+
+The sample database password is for local development only. Never deploy it.
+
+## Demo hosting (no authentication)
+The current target is a publicly reachable, read-only UI demo. Authentication is intentionally omitted. Do not enter real customer, employee, supplier, inventory or commercial data. The current screens use illustrative sample figures and do not persist operational transactions.
+
+### Deploy to your own Linux hosting server
+1. Provision a Linux VPS/server with Docker Engine and the Docker Compose plugin. Allow inbound TCP ports 80 and 443 in the server firewall.
+2. Create a DNS A record for the demo hostname pointing to the server's public IP. Add an AAAA record only if IPv6 is configured correctly.
+3. Clone this repository onto the server.
+4. Run `cp deploy/.env.example deploy/.env` and edit `WAREFLOW_DOMAIN`, `ACME_EMAIL` and `APP_BASE_URL` with the real hostname and email address.
+5. From the repository root, run `./deploy/deploy.sh`.
+6. Verify `https://YOUR_HOSTNAME/api/v1/health` returns `status: ok` and open the home page.
+7. Useful operations: `docker compose --env-file deploy/.env -f deploy/compose.yaml logs -f web` and `docker compose --env-file deploy/.env -f deploy/compose.yaml down`.
+
+Caddy obtains and renews the HTTPS certificate automatically after DNS and firewall are correct. Keep the server OS and Docker updated. Back up deployment configuration and retain access to the host. This deployment bundle hosts the Next.js demo UI only; PostgreSQL and Redis are not connected to the current demo screens and are deliberately not exposed publicly.
+
+## Important safety boundary
+Authentication is intentionally out of scope for this demo. Since the demo is public, treat it as a showcase only: no private data, no live stock, no real orders and no production warehouse use. The database migration is a design foundation only and has not been applied or validated against PostgreSQL. Real WMS transactions, persistence, tenant enforcement, audit and operational integrations remain future implementation work.
+
+## Next implementation milestone
+After the demo is hosted and reviewed, connect the first end-to-end demo workflow with seeded sample data (for example inbound receipt → putaway → inventory view), then outbound picking and dispatch. Add authentication and production security only when the demo is approved to become a real operational product.
