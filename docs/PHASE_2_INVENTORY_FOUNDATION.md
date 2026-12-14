@@ -28,3 +28,16 @@ Deliver the first coherent inventory capability for the WAREFLOW demo, with ware
 
 ## Demo boundary
 No database connection, live integration, user authentication, persisted edits, real inventory, or live warehouse transaction is enabled by this UI iteration. All displayed values are illustrative. Do not use this public demo for actual warehouse operations.
+
+## Implemented demo slice — Product catalogue and locations
+- Added `/products` with SKU, product name, owner, barcode/GTIN, base UOM, category, tracking policy and status.
+- Added `/locations` with warehouse, zone, location type, capacity, used capacity, utilisation and status.
+- Added both pages to the responsive application navigation.
+- Added a sixth warehouse sample record (Gold Coast Returns Centre) so the warehouse register agrees with the six-site KPI.
+- These are read-only illustrative records; no product/location writes or database persistence are enabled.
+
+## Remaining before operational use
+- Product and location API contracts and database migrations.
+- Validation for unique SKU/barcode within the correct owner/company scope.
+- UOM conversion, dimensions/weight, capacity units and location compatibility rules.
+- Persistence, audit trail, authorization and transaction-safe inventory ledger.

@@ -24,3 +24,8 @@
 
 ## Verification limits
 This is a source-level route and navigation audit. A production browser session and live Vercel deployment were not available from the local build workspace. Package installation did not complete in the allotted environment time, so `next build`, ESLint and TypeScript checks remain to be run after dependencies install. No database migration was executed.
+
+## Follow-up live review (2026-12-14)
+The deployed public site was opened and the Overview, Inventory, Warehouses and Clients & 3PL routes were reviewed. They rendered their expected module content and sample-data notices. The warehouse list initially contained five rows while the dashboard stated six sites; a sixth Gold Coast Returns Centre sample row was added to align the register with the KPI. The product catalogue and warehouse locations pages were added as the first Phase 2 interface slice.
+
+This review used the public page content and source-level checks; it is not a full interactive browser test. Search/filter controls and route rendering still require manual verification after the updated commit is deployed.

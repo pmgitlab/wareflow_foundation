@@ -1,7 +1,7 @@
 import Link from 'next/link';
 const groups = [
   { label: 'Workspace', links: [['Overview','/'],['Inbound','/inbound'],['Inventory','/inventory'],['Outbound','/outbound']] },
-  { label: 'Warehouse', links: [['Warehouses','/warehouses'],['Clients & 3PL','/clients'],['Billing','/billing']] },
+  { label: 'Warehouse', links: [['Warehouses','/warehouses'],['Locations','/locations'],['Products','/products'],['Clients & 3PL','/clients'],['Billing','/billing']] },
   { label: 'Platform', links: [['Integrations','/integrations'],['Administration','/administration']] },
 ];
 export function AppShell({ children, active = '/' }: { children: React.ReactNode; active?: string }) {
