@@ -7,7 +7,9 @@ export const dynamic = 'force-dynamic';
 function unavailable(message: string, status = 503) {
   return NextResponse.json({ error: message, mode: 'disabled' }, { status });
 }
-function config() {
+type InventoryConfig = { tenantId: string } | { error: string };
+
+function config(): InventoryConfig {
   if (process.env.WAREFLOW_INVENTORY_API_ENABLED !== 'true') return { error: 'Inventory API is disabled. Enable it only after configuring a dedicated demo database.' };
   if (!process.env.DATABASE_URL) return { error: 'DATABASE_URL is not configured.' };
   if (!process.env.WAREFLOW_DEMO_TENANT_ID) return { error: 'WAREFLOW_DEMO_TENANT_ID is not configured.' };
