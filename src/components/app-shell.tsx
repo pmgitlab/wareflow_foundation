@@ -1,6 +1,6 @@
 import Link from 'next/link';
 const groups = [
- { label: 'Workspace', links: [['Overview','/'],['Inbound receiving','/inbound'],['Putaway','/putaway'],['Inventory','/inventory'],['Stock operations','/stock-operations'],['Movement ledger','/movements'],['Outbound orders','/outbound'],['Picking','/picking']] },
+ { label: 'Workspace', links: [['Overview','/'],['Inbound receiving','/inbound'],['Putaway','/putaway'],['Inventory','/inventory'],['Stock operations','/stock-operations'],['Movement ledger','/movements'],['Outbound orders','/outbound'],['Picking','/picking'],['End-to-end order flow','/order-flow']] },
  { label: 'Warehouse control', links: [['Replenishment','/replenishment'],['Cycle counting','/counts'],['Returns & exceptions','/returns'],['Warehouses','/warehouses'],['Locations','/locations'],['Products','/products']] },
  { label: '3PL & platform', links: [['Clients & 3PL','/clients'],['Billing','/billing'],['Integrations','/integrations'],['Administration','/administration']] },
 ];
